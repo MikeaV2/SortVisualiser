@@ -2,6 +2,7 @@ package sorts;
 
 import net.jqwik.api.*;
 import org.junit.jupiter.api.Test;
+import util.SwapList;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -17,7 +18,7 @@ class SorterTest {
     void bubbleSorterShouldSort(@ForAll("randomLists") List<Integer> list) {
         Sorter sorter = new BubbleSorter();
         List<Integer> original = new ArrayList<>(list);
-        List<Integer> sorted = new ArrayList<>(list);
+        SwapList<Integer> sorted = new SwapList<>(list);
 
         sorter.sort(sorted);
 
@@ -33,7 +34,7 @@ class SorterTest {
     void selectionSorterShouldSort(@ForAll("randomLists") List<Integer> list) {
         Sorter sorter = new SelectionSorter();
         List<Integer> original = new ArrayList<>(list);
-        List<Integer> sorted = new ArrayList<>(list);
+        SwapList<Integer> sorted = new SwapList<>(list);
 
         sorter.sort(sorted);
 
@@ -49,7 +50,7 @@ class SorterTest {
     void insertionSorterShouldSort(@ForAll("randomLists") List<Integer> list) {
         Sorter sorter = new InsertionSorter();
         List<Integer> original = new ArrayList<>(list);
-        List<Integer> sorted = new ArrayList<>(list);
+        SwapList<Integer> sorted = new SwapList<>(list);
 
         sorter.sort(sorted);
 
@@ -64,8 +65,8 @@ class SorterTest {
     @Property
     void heapSorterShouldSort(@ForAll("randomLists") List<Integer> list) {
         Sorter sorter = new HeapSorter();
-        List<Integer> original = new ArrayList<>(list);
-        List<Integer> sorted = new ArrayList<>(list);
+        List<Integer> original = new SwapList<>(list);
+        SwapList<Integer> sorted = new SwapList<>(list);
 
         sorter.sort(sorted);
 
@@ -80,8 +81,8 @@ class SorterTest {
     @Property
     void mergeSorterShouldSort(@ForAll("randomLists") List<Integer> list) {
         Sorter sorter = new MergeSorter();
-        List<Integer> original = new ArrayList<>(list);
-        List<Integer> sorted = new ArrayList<>(list);
+        List<Integer> original = new SwapList<>(list);
+        SwapList<Integer> sorted = new SwapList<>(list);
 
         sorter.sort(sorted);
 
@@ -97,8 +98,39 @@ class SorterTest {
     void quickSorterShouldSort(@ForAll("randomLists") List<Integer> list) {
         Sorter sorter = new QuickSorter();
         List<Integer> original = new ArrayList<>(list);
-        List<Integer> sorted = new ArrayList<>(list);
+        SwapList<Integer> sorted = new SwapList<>(list);
 
+        sorter.sort(sorted);
+
+        for (int i = 0; i < sorted.size() - 1; i++) {
+            assertTrue(sorted.get(i) <= sorted.get(i + 1));
+        }
+
+        Collections.sort(original);
+        assertEquals(original, sorted);
+    }
+
+    @Property
+    void countSorterShouldSort(@ForAll("randomLists") List<Integer> list) {
+        Sorter sorter = new CountSorter();
+        List<Integer> original = new ArrayList<>(list);
+        SwapList<Integer> sorted = new SwapList<>(list);
+
+        sorter.sort(sorted);
+
+        for (int i = 0; i < sorted.size() - 1; i++) {
+            assertTrue(sorted.get(i) <= sorted.get(i + 1));
+        }
+
+        Collections.sort(original);
+        assertEquals(original, sorted);
+    }
+
+    @Property
+    void radixSorterShouldSort(@ForAll("randomLists") List<Integer> list) {
+        Sorter sorter = new RadixSorter();
+        List<Integer> original = new ArrayList<>(list);
+        SwapList<Integer> sorted = new SwapList<>(list);
         sorter.sort(sorted);
 
         for (int i = 0; i < sorted.size() - 1; i++) {

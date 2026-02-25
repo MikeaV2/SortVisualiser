@@ -1,8 +1,9 @@
 package sorts;
 
-import java.util.List;
+import util.SwapList;
+
 
 public interface Sorter {
-    void sort(List<Integer> list);
+    void sort(SwapList<Integer> list);
 
 }
