@@ -1,15 +1,15 @@
 package sorts;
 
+import util.SwapList;
+
 import java.util.List;
 
 public class HeapSorter implements Sorter{
     @Override
-    public void sort(List<Integer> list){
+    public void sort(SwapList<Integer> list){
         buildHeap(list);
         for(int i=list.size()-1;i>=1;i--){
-            Integer temp=list.get(i);
-            list.set(i,list.getFirst());
-            list.set(0,temp);
+            list.swap(0,i);
             heapify(list,i,0);
         }
     }
@@ -26,7 +26,7 @@ public class HeapSorter implements Sorter{
         return (ind-1)/2;
     }
 
-    private void heapify(List<Integer> list, int size, int ind){
+    private void heapify(SwapList<Integer> list, int size, int ind){
         int left=left(ind);
         int right=right(ind);
         int maxInd=ind;
@@ -37,13 +37,11 @@ public class HeapSorter implements Sorter{
             maxInd=right;
         }
         if(maxInd!=ind){
-            Integer temp=list.get(ind);
-            list.set(ind,list.get(maxInd));
-            list.set(maxInd,temp);
+            list.swap(ind,maxInd);
             heapify(list,size,maxInd);
         }
     }
-    private void buildHeap(List<Integer> list){
+    private void buildHeap(SwapList<Integer> list){
         for(int i=parent(list.size()-1);i>=0;i--){
             heapify(list, list.size(), i);
         }

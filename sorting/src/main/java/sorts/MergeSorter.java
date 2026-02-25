@@ -1,27 +1,29 @@
 package sorts;
 
+import util.SwapList;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class MergeSorter implements Sorter {
 
     @Override
-    public void sort(List<Integer> list) {
+    public void sort(SwapList<Integer> list) {
         mergeSort(list);
     }
 
-    private void mergeSort(List<Integer> list) {
+    private void mergeSort(SwapList<Integer> list) {
         if (list.size() > 1) {
             int mid = list.size() / 2;
-            List<Integer> left = new ArrayList<>(list.subList(0, mid));
-            List<Integer> right = new ArrayList<>(list.subList(mid, list.size()));
+            SwapList<Integer> left = new SwapList<>(list.subList(0, mid));
+            SwapList<Integer> right = new SwapList<>(list.subList(mid, list.size()));
             mergeSort(left);
             mergeSort(right);
             merge(list, left, right);
         }
     }
 
-    private void merge(List<Integer> list, List<Integer> left, List<Integer> right) {
+    private void merge(SwapList<Integer> list, SwapList<Integer> left, SwapList<Integer> right) {
         int leftInd = 0;
         int rightInd = 0;
         int mainInd = 0;

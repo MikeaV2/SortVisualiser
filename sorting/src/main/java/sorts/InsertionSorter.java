@@ -1,15 +1,13 @@
 package sorts;
 
-import java.util.List;
+import util.SwapList;
 
-public class InsertionSorter implements Sorter{
+public class InsertionSorter implements Sorter {
     @Override
-    public void sort(List<Integer> list){
-        for(int range=1;range<list.size();range++){
-            for(int i=range; i>=1 && list.get(i-1)>list.get(i);i--){
-                    Integer temp = list.get(i);
-                    list.set(i, list.get(i-1));
-                    list.set(i-1, temp);
+    public void sort(SwapList<Integer> list) {
+        for (int range = 1; range < list.size(); range++) {
+            for (int i = range; i >= 1 && list.get(i - 1) > list.get(i); i--) {
+                list.swap(i, i - 1);
             }
         }
     }
