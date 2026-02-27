@@ -141,6 +141,21 @@ class SorterTest {
         assertEquals(original, sorted);
     }
 
+    @Property
+    void combSorterShouldSort(@ForAll("randomLists") List<Integer> list) {
+        Sorter sorter = new CombSorter();
+        List<Integer> original = new ArrayList<>(list);
+        SwapList<Integer> sorted = new SwapList<>(list);
+        sorter.sort(sorted);
+
+        for (int i = 0; i < sorted.size() - 1; i++) {
+            assertTrue(sorted.get(i) <= sorted.get(i + 1));
+        }
+
+        Collections.sort(original);
+        assertEquals(original, sorted);
+    }
+
 
     // Generator for random lists
     @Provide

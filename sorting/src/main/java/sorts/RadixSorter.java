@@ -35,14 +35,13 @@ public class RadixSorter implements Sorter {
         for (int i = 0; i < list.size(); i++) {
             if (assigningNegatives) {
                 if (i < negatives.size()) {
-                    list.set(i, -negatives.get(negatives.size()-1-i));
-                }
-                else{
-                    assigningNegatives=false;
+                    list.set(i, -negatives.get(negatives.size() - 1 - i));
+                } else {
+                    assigningNegatives = false;
                 }
             }
-            if(!assigningNegatives) {
-                list.set(i, positives.get(i-negatives.size()));
+            if (!assigningNegatives) {
+                list.set(i, positives.get(i - negatives.size()));
             }
 
 
@@ -73,8 +72,8 @@ public class RadixSorter implements Sorter {
             List<Integer> countList = new ArrayList<>(Collections.nCopies(ceil, 0));
             List<Integer> sortedList = new ArrayList<>(Collections.nCopies(list.size(), 0));
 
-            for (int i = list.size() - 1; i >= 0; i--) {
-                countList.set(sortBy.get(list.get(i)), countList.get(sortBy.get(list.get(i))) + 1);
+            for (Integer integer : list) {
+                countList.set(sortBy.get(integer), countList.get(sortBy.get(integer)) + 1);
             }
 
             for (int i = 1; i < ceil; i++) {
