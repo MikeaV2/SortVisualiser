@@ -1,6 +1,6 @@
-package sorts;
+package util;
 
-import util.SwapList;
+import sorts.Sorter;
 
 public class SorterRunner implements Runnable {
 
@@ -15,5 +15,8 @@ public class SorterRunner implements Runnable {
     @Override
     public void run() {
         sorter.sort(list);
+
     }
+
+
 }

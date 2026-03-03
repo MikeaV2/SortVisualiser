@@ -7,12 +7,9 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 import sorts.Sorter;
-import sorts.SorterRunner;
+import util.SorterRunner;
 import util.ArrayObserver;
 import util.SwapList;
-
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 public class VisualisationPresenter implements ArrayObserver {
 
@@ -49,8 +46,8 @@ public class VisualisationPresenter implements ArrayObserver {
 
     public void run(){
         list.addObserver(this);
-        draw();
         SorterRunner sorterRunner= new SorterRunner(sorter,list);
+        draw();
         Thread sortingThread = new Thread(() -> {
             sorterRunner.run();
 
@@ -65,21 +62,27 @@ public class VisualisationPresenter implements ArrayObserver {
     @Override
     public void update() {
         //Platform.runLater(this::draw);
-        draw();
-    }
-
-    private void draw(){
-        gc.clearRect(0,0,canvas.getWidth(),canvas.getHeight());
-        for (int i = 0; i < list.size(); i++) {
-            int height = list.get(i);
-            gc.fillRect((i+1)*OFFSET+i*BAR_WIDTH,0,BAR_WIDTH,height*10);
-        }
-
         try {
             Thread.sleep(1000);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
+        clear();
+        draw();
+
+    }
+
+    private void clear(){
+        gc.clearRect(0,0,canvas.getWidth(),canvas.getHeight());
+    }
+
+    private void draw(){
+        for (int i = 0; i < list.size(); i++) {
+            int height = list.get(i);
+            gc.fillRect((i+1)*OFFSET+i*BAR_WIDTH,0,BAR_WIDTH,height*10);
+        }
+        IO.println(list);
+
 
     }
 }

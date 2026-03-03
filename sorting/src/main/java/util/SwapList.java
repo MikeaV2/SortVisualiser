@@ -23,6 +23,7 @@ public class SwapList<E> extends ArrayList<E> {
 
     private void updateObservers() {
         observers.forEach(ArrayObserver::update);
+
     }
 
     public void swap(int index1, int index2){
