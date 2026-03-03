@@ -1,0 +1,20 @@
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Button?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="https://javafx.com/fxml"
+            minHeight="550.0"
+            minWidth="850.0"
+            fx:controller="presenter.SortPresenter"
+>
+    <center>
+        <VBox alignment="CENTER" spacing="10.0">
+            <ComboBox fx:id="availableSortsBox" promptText="Choose...">
+
+            </ComboBox>
+            <Button fx:id="startButton"  text="Go!"> </Button>
+        </VBox>
+    </center>
+</BorderPane>

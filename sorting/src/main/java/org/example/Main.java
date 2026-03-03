@@ -1,7 +1,9 @@
 package org.example;
 
 import sorts.InsertionSorter;
+import sorts.MergeSorter;
 import sorts.Sorter;
+import util.SwapList;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,9 +18,13 @@ public class Main {
 //            IO.println("i = " + i);
 //        }
 
-        Sorter insertionSorter = new InsertionSorter();
-        List<Integer> list = new ArrayList<>(List.of(2, 1, 3, 7));
-        insertionSorter.sort(list);
-        IO.println(list);
+        Sorter sorter = new MergeSorter();
+        SwapList<Integer> list = new SwapList<>(List.of(2, 1, 3, 7, 4, 8, 5, 6, 9));
+        list.addObserver(()->{
+            IO.println(list);
+
+        });
+        sorter.sort(list);
+
     }
 }

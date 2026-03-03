@@ -13,6 +13,18 @@ public class SwapList<E> extends ArrayList<E> {
         super(initialObjects);
     }
 
+    public void addObserver(ArrayObserver observer){
+        observers.add(observer);
+    }
+
+    public void removeObserver(ArrayObserver observer){
+        observers.remove(observer);
+    }
+
+    private void updateObservers() {
+        observers.forEach(ArrayObserver::update);
+    }
+
     public void swap(int index1, int index2){
         if (index1 < 0 || index2 < 0 || index1 >= size() || index2 >= size()) {
             throw new IndexOutOfBoundsException("Invalid index");
@@ -20,13 +32,17 @@ public class SwapList<E> extends ArrayList<E> {
 
         if (index1 == index2) return;
         E temp = this.get(index1);
-        this.set(index1,this.get(index2));
-        this.set(index2,temp);
+        super.set(index1,this.get(index2));
+        super.set(index2,temp);
+
+        updateObservers();
     }
 
     @Override
     public E set(int index, E object){
         E ret = super.set(index, object);
+
+        updateObservers();
 
         return ret;
     }
