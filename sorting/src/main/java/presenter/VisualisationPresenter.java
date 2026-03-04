@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.paint.Color;
 import sorts.Sorter;
 import util.SorterRunner;
@@ -32,6 +33,15 @@ public class VisualisationPresenter implements ArrayObserver {
     private void initialize() {
         this.gc = canvas.getGraphicsContext2D();
         gc.setFill(Color.BLUE);
+
+        canvas.widthProperty().bind(
+                ((BorderPane) canvas.getParent()).widthProperty()
+        );
+
+        canvas.heightProperty().bind(
+                ((BorderPane) canvas.getParent()).heightProperty()
+        );
+
     }
 
 
@@ -63,7 +73,7 @@ public class VisualisationPresenter implements ArrayObserver {
     public void update() {
         //Platform.runLater(this::draw);
         try {
-            Thread.sleep(1000);
+            Thread.sleep(100);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
@@ -77,12 +87,28 @@ public class VisualisationPresenter implements ArrayObserver {
     }
 
     private void draw(){
-        for (int i = 0; i < list.size(); i++) {
-            int height = list.get(i);
-            gc.fillRect((i+1)*OFFSET+i*BAR_WIDTH,0,BAR_WIDTH,height*10);
+        //according to the list's size, need to determine
+        // the width of each bar (one width)
+        // the position of each bar
+        // first pos. is zero
+        // second is distance between + width
+        double barWidth=(canvas.getWidth()-OFFSET*(list.size()+1))/(list.size());
+        double barHeight=canvas.getHeight()/(list.size());
+
+        double[] pos = new double[list.size()];
+        double[] heights = new double[list.size()];
+        for(int i=0;i<list.size();i++){
+            pos[i]=OFFSET*i+barWidth*i;
+            heights[i]=barHeight*(list.get(i));
         }
-        IO.println(list);
+        //double maxHeight = canvas.getHeight() - OFFSET;
+        //double maxWidth = canvas.getWidth();
+        for (int i = 0; i < list.size(); i++) {
 
+            int height = list.get(i);
+//            gc.fillRect((i+1)*OFFSET+i*BAR_WIDTH,canvas.getHeight()-height*10-2*OFFSET,BAR_WIDTH,height*10);
+            gc.fillRect(pos[i],canvas.getHeight()-heights[i]-2*OFFSET,barWidth,heights[i]);
 
+        }
     }
 }

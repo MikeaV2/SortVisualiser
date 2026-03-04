@@ -13,6 +13,10 @@ public class SwapList<E> extends ArrayList<E> {
         super(initialObjects);
     }
 
+    public SwapList(int n) {
+        super(n);
+    }
+
     public void addObserver(ArrayObserver observer){
         observers.add(observer);
     }

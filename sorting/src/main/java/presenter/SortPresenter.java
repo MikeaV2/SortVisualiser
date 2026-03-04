@@ -7,13 +7,16 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Spinner;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import sorts.*;
+import util.RandomListGenerator;
 import util.SwapList;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Random;
 import java.util.stream.Stream;
 
 public class SortPresenter {
@@ -22,6 +25,9 @@ public class SortPresenter {
 
     @FXML
     private Button startButton;
+
+    @FXML
+    private Spinner<Integer> sizeReader;
 
     @FXML
     private void initialize(){
@@ -36,7 +42,8 @@ public class SortPresenter {
     private void launchSort(){
         try{
         Sorter sorter = availableSortsBox.getValue().getSorter();
-        SwapList<Integer> toSort=new SwapList<>(List.of(2,1,3,7,4,8,5,6,9));
+        //SwapList<Integer> toSort=new SwapList<>(List.of(2,1,3,7,4,8,5,6,9));
+        SwapList<Integer> toSort= RandomListGenerator.create(sizeReader.getValue());
 
         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("sortvisualiser.fxml"));
         BorderPane visRoot = loader.load();
