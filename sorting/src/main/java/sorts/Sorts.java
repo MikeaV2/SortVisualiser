@@ -10,6 +10,7 @@ public enum Sorts {
     HEAP (new HeapSorter()),
     QUICK (new QuickSorter()),
     COMB (new CombSorter()),
+    BINRADIX( new RadixBinarySorter()),
     RADIX (new RadixSorter());
 
     private final Sorter sorter;
@@ -36,6 +37,7 @@ public enum Sorts {
             case HEAP -> "Heap sort";
             case QUICK -> "Quick sort";
             case COMB -> "Comb sort";
+            case BINRADIX -> "BinRadix sort";
             case RADIX -> "Radix sort";
          };
     }
