@@ -12,6 +12,10 @@ import util.SorterRunner;
 import util.ArrayObserver;
 import util.SwapList;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
 public class VisualisationPresenter implements ArrayObserver {
 
     private static final int BAR_WIDTH = 10;
@@ -25,9 +29,11 @@ public class VisualisationPresenter implements ArrayObserver {
 
     private GraphicsContext gc;
 
-
     private SwapList<Integer> list;
     private Sorter sorter;
+
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private Future<?> sortingTask;
 
     @FXML
     private void initialize() {
@@ -54,19 +60,21 @@ public class VisualisationPresenter implements ArrayObserver {
     }
 
 
-    public void run(){
+    public void run() {
         list.addObserver(this);
-        SorterRunner sorterRunner= new SorterRunner(sorter,list);
+        SorterRunner sorterRunner = new SorterRunner(sorter, list);
         draw();
-        Thread sortingThread = new Thread(() -> {
+        sortingTask = executor.submit(() -> {
             sorterRunner.run();
-
-            Platform.runLater(() -> {
-                progressLabel.setText("Done!");
-            });
+            Platform.runLater(() -> progressLabel.setText("Done!"));
         });
+    }
 
-        sortingThread.start();
+    public void stopSorting() {
+        if (sortingTask != null) {
+            sortingTask.cancel(true);
+        }
+        executor.shutdownNow();
     }
 
     @Override
@@ -75,31 +83,32 @@ public class VisualisationPresenter implements ArrayObserver {
         try {
             Thread.sleep(100);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            Thread.currentThread().interrupt();
+            return;
         }
         clear();
         draw();
 
     }
 
-    private void clear(){
-        gc.clearRect(0,0,canvas.getWidth(),canvas.getHeight());
+    private void clear() {
+        gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
     }
 
-    private void draw(){
+    private void draw() {
         //according to the list's size, need to determine
         // the width of each bar (one width)
         // the position of each bar
         // first pos. is zero
         // second is distance between + width
-        double barWidth=(canvas.getWidth()-OFFSET*(list.size()+1))/(list.size());
-        double barHeight=canvas.getHeight()/(list.size());
+        double barWidth = (canvas.getWidth() - OFFSET * (list.size() + 1)) / (list.size());
+        double barHeight = canvas.getHeight() / (list.size());
 
         double[] pos = new double[list.size()];
         double[] heights = new double[list.size()];
-        for(int i=0;i<list.size();i++){
-            pos[i]=OFFSET*i+barWidth*i;
-            heights[i]=barHeight*(list.get(i));
+        for (int i = 0; i < list.size(); i++) {
+            pos[i] = OFFSET * i + barWidth * i;
+            heights[i] = barHeight * (list.get(i));
         }
         //double maxHeight = canvas.getHeight() - OFFSET;
         //double maxWidth = canvas.getWidth();
@@ -107,7 +116,7 @@ public class VisualisationPresenter implements ArrayObserver {
 
             int height = list.get(i);
 //            gc.fillRect((i+1)*OFFSET+i*BAR_WIDTH,canvas.getHeight()-height*10-2*OFFSET,BAR_WIDTH,height*10);
-            gc.fillRect(pos[i],canvas.getHeight()-heights[i]-2*OFFSET,barWidth,heights[i]);
+            gc.fillRect(pos[i], canvas.getHeight() - heights[i] - 2 * OFFSET, barWidth, heights[i]);
 
         }
     }

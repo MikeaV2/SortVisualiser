@@ -10,88 +10,65 @@ public class RadixSorter implements Sorter {
         if (list.isEmpty()) {
             return;
         }
-        SwapList<Integer> positives = new SwapList<>();
-        SwapList<Integer> negatives = new SwapList<>();
-        int max = list.getFirst();
-        for (int integer : list) {
-            if (max < integer) {
-                max = integer;
-            }
-            if (integer >= 0) {
-                positives.add(integer);
-            } else {
-                negatives.add(-integer);
+
+        int max = 0;
+        for (int value : list) {
+            if (value > max) {
+                max = value;
             }
         }
 
-        int length = (int) Math.log10(Math.abs(max) + 1) + 1;
+        int length = digitCount(max);
+        CountSorter sorter = new CountSorter();
 
-        TweakedCountSorter sorter = new TweakedCountSorter();
-        for (int i = 0; i <= length; i++) {
-            sorter.sort(positives, i);
-            sorter.sort(negatives, i);
+        for (int i = 0; i < length; i++) {
+            sorter.sort(list, i);
         }
-        boolean assigningNegatives = true;
-        for (int i = 0; i < list.size(); i++) {
-            if (assigningNegatives) {
-                if (i < negatives.size()) {
-                    list.set(i, -negatives.get(negatives.size() - 1 - i));
-                } else {
-                    assigningNegatives = false;
-                }
-            }
-            if (!assigningNegatives) {
-                list.set(i, positives.get(i - negatives.size()));
-            }
-
-
-        }
-
     }
 
-    private int numberAt(int number, int ind) {
-        number = Math.abs(number);
-        int tail = (int) Math.pow(10, ind);
-        return (number / tail) % 10;
+    private int digitCount(int number) {
+        if (number == 0) {
+            return 1;
+        }
+        return (int) Math.log10(number) + 1;
     }
 
-    private class TweakedCountSorter {
+    private int digitAt(int number, int ind) {
+        int divisor = 1;
+        for (int i = 0; i < ind; i++) {
+            divisor *= 10;
+        }
+        return (number / divisor) % 10;
+    }
 
+    private class CountSorter {
         public void sort(SwapList<Integer> list, int ind) {
-            Map<Integer, Integer> sortBy = new HashMap<>();
-            for (Integer integer : list) {
-                sortBy.put(integer, numberAt(integer, ind));
-            }
-
-            if (list.isEmpty()) {
+            if (list.size() <= 1) {
                 return;
             }
-            int ceil = 10;
 
-
-            List<Integer> countList = new ArrayList<>(Collections.nCopies(ceil, 0));
+            int[] count = new int[10];
             List<Integer> sortedList = new ArrayList<>(Collections.nCopies(list.size(), 0));
 
             for (Integer integer : list) {
-                countList.set(sortBy.get(integer), countList.get(sortBy.get(integer)) + 1);
+                int digit = digitAt(integer, ind);
+                count[digit]++;
             }
 
-            for (int i = 1; i < ceil; i++) {
-                countList.set(i, countList.get(i) + countList.get(i - 1));
+            for (int i = 1; i < 10; i++) {
+                count[i] += count[i - 1];
             }
 
             for (int i = list.size() - 1; i >= 0; i--) {
-                countList.set(sortBy.get(list.get(i)), countList.get(sortBy.get(list.get(i))) - 1);
-                sortedList.set(countList.get(sortBy.get(list.get(i))), list.get(i));
+                int value = list.get(i);
+                int digit = digitAt(value, ind);
+                count[digit]--;
+                sortedList.set(count[digit], value);
             }
-
 
             for (int i = 0; i < list.size(); i++) {
                 list.set(i, sortedList.get(i));
             }
         }
     }
-
 }
-
-

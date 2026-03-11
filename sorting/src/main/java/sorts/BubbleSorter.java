@@ -6,6 +6,7 @@ public class BubbleSorter implements Sorter{
     @Override
     public void sort(SwapList<Integer> list) {
         for (int end = list.size() - 1; end > 0; end--) {
+
             boolean swapped = false;
 
             for (int i = 0; i < end; i++) {

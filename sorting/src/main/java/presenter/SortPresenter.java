@@ -53,6 +53,7 @@ public class SortPresenter {
         visPresenter.setSorter(sorter);
 
         Stage visStage = new Stage();
+        visStage.setOnCloseRequest(event -> visPresenter.stopSorting());
         visStage.setTitle(availableSortsBox.getValue().toString()+" visualisation");
         visStage.setScene(new Scene(visRoot));
         visStage.show();

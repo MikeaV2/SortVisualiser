@@ -127,8 +127,23 @@ class SorterTest {
     }
 
     @Property
-    void radixSorterShouldSort(@ForAll("randomLists") List<Integer> list) {
+    void radixSorterShouldSort(@ForAll("randomPlusLists") List<Integer> list) {
         Sorter sorter = new RadixSorter();
+        List<Integer> original = new ArrayList<>(list);
+        SwapList<Integer> sorted = new SwapList<>(list);
+        sorter.sort(sorted);
+
+        for (int i = 0; i < sorted.size() - 1; i++) {
+            assertTrue(sorted.get(i) <= sorted.get(i + 1));
+        }
+
+        Collections.sort(original);
+        assertEquals(original, sorted);
+    }
+
+    @Property
+    void radixBinSorterShouldSort(@ForAll("randomPlusLists") List<Integer> list) {
+        Sorter sorter = new RadixBinarySorter();
         List<Integer> original = new ArrayList<>(list);
         SwapList<Integer> sorted = new SwapList<>(list);
         sorter.sort(sorted);
@@ -166,4 +181,11 @@ class SorterTest {
                 .ofSize(random.nextInt(100));       // random size from 0 to 50
     }
 
+    @Provide
+    Arbitrary<List<Integer>> randomPlusLists() {
+        return Arbitraries.integers()
+                .between(0, 1000)
+                .list()
+                .ofSize(random.nextInt(100));       // random size from 0 to 50
+    }
 }

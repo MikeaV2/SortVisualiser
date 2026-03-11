@@ -15,24 +15,33 @@ public class QuickSorter implements Sorter {
     private void quickSort(SwapList<Integer> list, int bgn, int end) {
         if (bgn < end) {
             int pivot = partition(list, bgn, end);
-            quickSort(list, bgn, pivot - 1);
+            quickSort(list, bgn, pivot );
             quickSort(list, pivot + 1, end);
         }
     }
 
-    private int partition(SwapList<Integer> list, int bgn, int end) {
+    private int partition(SwapList<Integer> list, int low, int high) {
         Random random = new Random();
-        int randomInd = random.nextInt(bgn, end + 1);
-        list.swap(end,randomInd);
-        int value = list.get(end);
-        int ind = bgn - 1;
-        for (int j = bgn; j < end; j++) {
-            if (list.get(j) <= value) {
-                ind++;
-                list.swap(ind,j);
+        int pivotIndex = random.nextInt(low, high + 1);
+        int pivot = list.get(pivotIndex);
+
+        int i = low - 1;
+        int j = high + 1;
+
+        while (true) {
+            do {
+                i++;
+            } while (list.get(i) < pivot);
+
+            do {
+                j--;
+            } while (list.get(j) > pivot);
+
+            if (i >= j) {
+                return j;
             }
+
+            list.swap(i, j);
         }
-        list.swap(end,ind+1);
-        return ind + 1;
     }
 }
