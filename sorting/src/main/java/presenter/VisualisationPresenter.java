@@ -23,6 +23,9 @@ public class VisualisationPresenter implements ArrayObserver {
 
 
     @FXML
+    Label swapCountLabel;
+
+    @FXML
     Canvas canvas;
     @FXML
     Label progressLabel;
@@ -67,6 +70,7 @@ public class VisualisationPresenter implements ArrayObserver {
         sortingTask = executor.submit(() -> {
             sorterRunner.run();
             Platform.runLater(() -> progressLabel.setText("Done!"));
+            list.removeObserver(this);
         });
     }
 
@@ -119,5 +123,7 @@ public class VisualisationPresenter implements ArrayObserver {
             gc.fillRect(pos[i], canvas.getHeight() - heights[i] - 2 * OFFSET, barWidth, heights[i]);
 
         }
+
+        Platform.runLater(() -> swapCountLabel.setText("    Number of swaps: %d".formatted(list.getAccessCount())));
     }
 }
