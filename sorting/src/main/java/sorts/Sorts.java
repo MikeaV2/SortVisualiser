@@ -11,7 +11,8 @@ public enum Sorts {
     QUICK (new QuickSorter()),
     COMB (new CombSorter()),
     BINRADIX( new RadixBinarySorter()),
-    RADIX (new RadixSorter());
+    RADIX (new RadixSorter()),
+    BININSERT(new BinaryInsertionSorter());
 
     private final Sorter sorter;
 
@@ -39,6 +40,7 @@ public enum Sorts {
             case COMB -> "Comb sort";
             case BINRADIX -> "BinRadix sort";
             case RADIX -> "Radix sort";
+            case BININSERT -> "Binary Insertion sort";
          };
     }
 }

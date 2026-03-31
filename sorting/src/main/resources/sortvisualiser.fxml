@@ -2,6 +2,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.canvas.Canvas?>
 
+<?import javafx.scene.layout.HBox?>
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             minHeight="550.0"
@@ -9,9 +10,14 @@
             fx:controller="presenter.VisualisationPresenter">
 
     <top>
+        <HBox>
         <Label fx:id="progressLabel"
                text="In progress..."
                BorderPane.alignment="CENTER"/>
+        <Label fx:id="swapCountLabel"
+               text="Number of swaps: 0"
+               BorderPane.alignment="CENTER"/>
+        </HBox>
     </top>
 
     <center>

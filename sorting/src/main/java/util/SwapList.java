@@ -6,8 +6,16 @@ import java.util.List;
 public class SwapList<E> extends ArrayList<E> {
 
     List<ArrayObserver> observers = new ArrayList<>();
+    private int accessCount;
 
-    public SwapList() {super();}
+    public SwapList() {
+        super();
+        accessCount = 0;
+    }
+
+    public int getAccessCount() {
+        return accessCount;
+    }
 
     public SwapList(List<E> initialObjects) {
         super(initialObjects);
@@ -17,11 +25,11 @@ public class SwapList<E> extends ArrayList<E> {
         super(n);
     }
 
-    public void addObserver(ArrayObserver observer){
+    public void addObserver(ArrayObserver observer) {
         observers.add(observer);
     }
 
-    public void removeObserver(ArrayObserver observer){
+    public void removeObserver(ArrayObserver observer) {
         observers.remove(observer);
     }
 
@@ -30,26 +38,32 @@ public class SwapList<E> extends ArrayList<E> {
 
     }
 
-    public void swap(int index1, int index2){
+    public void swap(int index1, int index2) {
         if (index1 < 0 || index2 < 0 || index1 >= size() || index2 >= size()) {
             throw new IndexOutOfBoundsException("Invalid index");
         }
 
         if (index1 == index2) return;
         E temp = this.get(index1);
-        super.set(index1,this.get(index2));
-        super.set(index2,temp);
-
+        super.set(index1, this.get(index2));
+        super.set(index2, temp);
+        accessCount+=2;
         updateObservers();
     }
 
     @Override
-    public E set(int index, E object){
+    public E set(int index, E object) {
         E ret = super.set(index, object);
-
+        accessCount++;
         updateObservers();
 
         return ret;
+    }
+
+    @Override
+    public E get(int index){
+        accessCount++;
+        return super.get(index);
     }
 
 
