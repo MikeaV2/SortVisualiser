@@ -15,7 +15,12 @@
         <VBox alignment="CENTER" spacing="10.0">
             <Label text="Size of array"/>
             <Spinner fx:id="sizeReader" initialValue="10" editable="true" max="100" min="5"/>
+
+            <Label text="Sorting algorithm"/>
             <ComboBox fx:id="availableSortsBox" promptText="Choose..."/>
+
+            <Label text="Type of array"/>
+            <ComboBox fx:id="arrayTypesBox" promptText="Choose..."/>
             <Button fx:id="startButton"  text="Go!"/>
         </VBox>
     </center>

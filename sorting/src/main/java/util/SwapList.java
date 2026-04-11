@@ -39,6 +39,12 @@ public class SwapList<E> extends ArrayList<E> {
     }
 
     public void swap(int index1, int index2) {
+        silentSwap(index1,index2);
+        accessCount+=2;
+        updateObservers();
+    }
+
+    public void silentSwap(int index1, int index2) {
         if (index1 < 0 || index2 < 0 || index1 >= size() || index2 >= size()) {
             throw new IndexOutOfBoundsException("Invalid index");
         }
@@ -47,8 +53,7 @@ public class SwapList<E> extends ArrayList<E> {
         E temp = this.get(index1);
         super.set(index1, this.get(index2));
         super.set(index2, temp);
-        accessCount+=2;
-        updateObservers();
+
     }
 
     @Override
@@ -63,7 +68,7 @@ public class SwapList<E> extends ArrayList<E> {
     @Override
     public E get(int index){
         accessCount++;
-        return super.get(index);
+        return silentGet(index);
     }
 
 
