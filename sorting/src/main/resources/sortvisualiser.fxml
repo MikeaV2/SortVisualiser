@@ -1,0 +1,31 @@
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.canvas.Canvas?>
+
+<?import javafx.scene.layout.HBox?>
+<BorderPane
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            minHeight="550.0"
+            minWidth="850.0"
+            fx:controller="presenter.VisualisationPresenter">
+
+    <bottom>
+        <HBox>
+        <Label fx:id="progressLabel"
+               text="In progress..."
+               BorderPane.alignment="CENTER"/>
+            <Label fx:id="accessCountLabel"
+                   text="Array accesses: 0"
+                   BorderPane.alignment="CENTER"/>
+            <Label fx:id="compCountLabel"
+                   text="Comparisons: 0"
+                   BorderPane.alignment="CENTER"/>
+        </HBox>
+    </bottom>
+
+    <center>
+        <Canvas fx:id="canvas"/>
+    </center>
+
+</BorderPane>
