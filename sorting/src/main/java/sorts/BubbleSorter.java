@@ -10,7 +10,7 @@ public class BubbleSorter implements Sorter{
             boolean swapped = false;
 
             for (int i = 0; i < end; i++) {
-                if (list.get(i) > list.get(i + 1)) {
+                if (cmp.greater(list.get(i), list.get(i + 1))) {
                     list.swap(i,i+1);
                     swapped = true;
                 }

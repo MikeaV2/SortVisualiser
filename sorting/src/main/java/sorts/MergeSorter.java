@@ -29,7 +29,7 @@ public class MergeSorter implements Sorter {
         while (leftInd < mid && rightInd < to) {
             Integer leftItem = list.get(leftInd);
             Integer rightItem = list.get(rightInd);
-            if (leftItem > rightItem) {
+            if (cmp.greater(leftItem,rightItem)) {
                 helpArray[mainInd]=rightItem;
                 rightInd++;
             } else {

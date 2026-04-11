@@ -16,7 +16,7 @@ public class CombSorter implements Sorter{
             swapped=false;
             for(int i=0;i<=top;i++){
                 j=i+gap;
-                if(list.get(i)>list.get(j)){
+                if(cmp.greater(list.get(i),list.get(j))){
                     list.swap(i,j);
                     swapped=true;
                 }

@@ -31,11 +31,11 @@ public class QuickSorter implements Sorter {
         while (true) {
             do {
                 i++;
-            } while (list.get(i) < pivot);
+            } while (cmp.lesser(list.get(i) , pivot));
 
             do {
                 j--;
-            } while (list.get(j) > pivot);
+            } while (cmp.greater(list.get(j) , pivot));
 
             if (i >= j) {
                 return j;

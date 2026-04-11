@@ -30,10 +30,10 @@ public class HeapSorter implements Sorter{
         int left=left(ind);
         int right=right(ind);
         int maxInd=ind;
-        if(left<size && list.get(left)>list.get(maxInd)){
+        if(left<size && cmp.greater(list.get(left),list.get(maxInd))){
             maxInd=left;
         }
-        if(right<size && list.get(right)>list.get(maxInd)){
+        if(right<size && cmp.greater(list.get(right),list.get(maxInd))){
             maxInd=right;
         }
         if(maxInd!=ind){

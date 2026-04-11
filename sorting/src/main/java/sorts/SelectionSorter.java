@@ -9,7 +9,7 @@ public class SelectionSorter implements Sorter {
         for (int j = 0; j < list.size() - 1; j++) {
             int minIndex = j;
             for (int i = j + 1; i < list.size(); i++) {
-                if (list.get(minIndex) > list.get(i)) {
+                if (cmp.greater(list.get(minIndex) , list.get(i))) {
                     minIndex = i;
                 }
             }
