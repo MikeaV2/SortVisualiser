@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'org.openjfx.javafxplugin' version '0.1.0'
+    id 'application'
 }
 
 group = 'org.example'
@@ -23,4 +24,7 @@ dependencies {
 
 test {
     useJUnitPlatform()
+}
+application {
+    mainClass = 'presenter.GUI'
 }
