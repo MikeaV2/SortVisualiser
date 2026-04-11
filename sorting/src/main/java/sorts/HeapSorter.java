@@ -2,11 +2,11 @@ package sorts;
 
 import util.SwapList;
 
-import java.util.List;
 
-public class HeapSorter implements Sorter{
+public class HeapSorter extends Sorter{
     @Override
     public void sort(SwapList<Integer> list){
+        resetComparisons();
         buildHeap(list);
         for(int i=list.size()-1;i>=1;i--){
             list.swap(0,i);

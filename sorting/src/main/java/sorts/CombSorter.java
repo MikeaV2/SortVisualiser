@@ -2,10 +2,11 @@ package sorts;
 
 import util.SwapList;
 
-public class CombSorter implements Sorter{
+public class CombSorter extends Sorter{
 
     @Override
     public void sort(SwapList<Integer> list){
+        resetComparisons();
         boolean swapped = true;
         int gap = list.size();
         int top;

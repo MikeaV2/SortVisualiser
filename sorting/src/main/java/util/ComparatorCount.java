@@ -35,4 +35,8 @@ public class ComparatorCount {
         comparisons++;
         return a == b;
     }
+
+    public void reset() {
+        comparisons=0;
+    }
 }

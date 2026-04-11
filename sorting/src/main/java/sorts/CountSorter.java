@@ -8,10 +8,11 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-public class CountSorter implements Sorter{
+public class CountSorter extends Sorter{
 
     @Override
     public void sort(SwapList<Integer> list){
+        resetComparisons();
         if(list.isEmpty()){
             return;
         }

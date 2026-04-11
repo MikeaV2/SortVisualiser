@@ -9,9 +9,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class RadixBinarySorter implements Sorter {
+public class RadixBinarySorter extends Sorter {
     @Override
     public void sort(SwapList<Integer> list) {
+        resetComparisons();
         if (list.isEmpty()) return;
 
         int max = 0;

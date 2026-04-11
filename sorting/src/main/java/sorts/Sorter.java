@@ -4,13 +4,19 @@ import util.ComparatorCount;
 import util.SwapList;
 
 
-public interface Sorter {
-    ComparatorCount cmp = new ComparatorCount();
+public abstract class Sorter {
+    protected final ComparatorCount cmp;
 
-    void sort(SwapList<Integer> list);
-
-    default int getComparisons(){
-        return cmp.getComparisons();
+    public Sorter(){
+        this.cmp = new ComparatorCount();
     }
 
+    public abstract void sort(SwapList<Integer> list);
+
+    public int getComparisons(){
+        return cmp.getComparisons();
+    }
+    public void resetComparisons() {
+        cmp.reset();
+    }
 }

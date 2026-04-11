@@ -29,6 +29,8 @@ public class VisualisationPresenter implements ArrayObserver {
     Canvas canvas;
     @FXML
     Label progressLabel;
+    @FXML
+    Label compCountLabel;
 
     private GraphicsContext gc;
 
@@ -126,6 +128,7 @@ public class VisualisationPresenter implements ArrayObserver {
     }
 
     private void updateLabels(){
-        Platform.runLater(() -> accessCountLabel.setText("    Number of swaps: %d".formatted(list.getAccessCount())));
+        Platform.runLater(() -> accessCountLabel.setText("    Array accesses: %d".formatted(list.getAccessCount())));
+        Platform.runLater(() -> compCountLabel.setText("    Number of comparisons: %d".formatted(sorter.getComparisons())));
     }
 }

@@ -15,9 +15,12 @@
         <Label fx:id="progressLabel"
                text="In progress..."
                BorderPane.alignment="CENTER"/>
-        <Label fx:id="accessCountLabel"
-               text="Array accesses: 0"
-               BorderPane.alignment="CENTER"/>
+            <Label fx:id="accessCountLabel"
+                   text="Array accesses: 0"
+                   BorderPane.alignment="CENTER"/>
+            <Label fx:id="compCountLabel"
+                   text="Comparisons: 0"
+                   BorderPane.alignment="CENTER"/>
         </HBox>
     </bottom>
 

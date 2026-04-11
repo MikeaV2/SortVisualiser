@@ -2,12 +2,13 @@ package sorts;
 
 import util.SwapList;
 
-public class MergeSorter implements Sorter {
+public class MergeSorter extends Sorter {
 
     private int[] helpArray;
 
     @Override
     public void sort(SwapList<Integer> list) {
+        resetComparisons();
         helpArray = new int[list.size()];
         mergeSort(list, 0, list.size());
     }

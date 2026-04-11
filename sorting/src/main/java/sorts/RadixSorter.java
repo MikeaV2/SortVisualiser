@@ -4,9 +4,10 @@ import util.SwapList;
 
 import java.util.*;
 
-public class RadixSorter implements Sorter {
+public class RadixSorter extends Sorter {
     @Override
     public void sort(SwapList<Integer> list) {
+        resetComparisons();
         if (list.isEmpty()) {
             return;
         }

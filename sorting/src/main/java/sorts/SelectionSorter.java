@@ -3,9 +3,10 @@ package sorts;
 import util.SwapList;
 
 
-public class SelectionSorter implements Sorter {
+public class SelectionSorter extends Sorter {
     @Override
     public void sort(SwapList<Integer> list) {
+        resetComparisons();
         for (int j = 0; j < list.size() - 1; j++) {
             int minIndex = j;
             for (int i = j + 1; i < list.size(); i++) {

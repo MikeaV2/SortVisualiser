@@ -5,10 +5,11 @@ import util.SwapList;
 import java.util.List;
 import java.util.Random;
 
-public class QuickSorter implements Sorter {
+public class QuickSorter extends Sorter {
 
     @Override
     public void sort(SwapList<Integer> list) {
+        resetComparisons();
         quickSort(list, 0, list.size() - 1);
     }
 
