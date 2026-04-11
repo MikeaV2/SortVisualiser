@@ -3,22 +3,23 @@
 <?import javafx.scene.canvas.Canvas?>
 
 <?import javafx.scene.layout.HBox?>
-<BorderPane xmlns="http://javafx.com/javafx"
+<BorderPane
+            xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             minHeight="550.0"
             minWidth="850.0"
             fx:controller="presenter.VisualisationPresenter">
 
-    <top>
+    <bottom>
         <HBox>
         <Label fx:id="progressLabel"
                text="In progress..."
                BorderPane.alignment="CENTER"/>
-        <Label fx:id="swapCountLabel"
-               text="Number of swaps: 0"
+        <Label fx:id="accessCountLabel"
+               text="Array accesses: 0"
                BorderPane.alignment="CENTER"/>
         </HBox>
-    </top>
+    </bottom>
 
     <center>
         <Canvas fx:id="canvas"/>

@@ -67,4 +67,7 @@ public class SwapList<E> extends ArrayList<E> {
     }
 
 
+    public E silentGet(int index) {
+        return super.get(index);
+    }
 }

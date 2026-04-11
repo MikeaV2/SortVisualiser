@@ -23,7 +23,7 @@ public class VisualisationPresenter implements ArrayObserver {
 
 
     @FXML
-    Label swapCountLabel;
+    Label accessCountLabel;
 
     @FXML
     Canvas canvas;
@@ -42,15 +42,18 @@ public class VisualisationPresenter implements ArrayObserver {
     private void initialize() {
         this.gc = canvas.getGraphicsContext2D();
         gc.setFill(Color.BLUE);
+        canvas.widthProperty().bind(((BorderPane) canvas.getParent()).widthProperty());
+        canvas.heightProperty().bind(((BorderPane) canvas.getParent()).heightProperty());
 
-        canvas.widthProperty().bind(
-                ((BorderPane) canvas.getParent()).widthProperty()
-        );
-
-        canvas.heightProperty().bind(
-                ((BorderPane) canvas.getParent()).heightProperty()
-        );
-
+        canvas.widthProperty().addListener((obs, oldVal, newVal) -> {
+            clear();
+            draw();
+        });
+        canvas.heightProperty().addListener((obs, oldVal, newVal) ->
+        {
+            clear();
+            draw();
+        });
     }
 
 
@@ -92,7 +95,7 @@ public class VisualisationPresenter implements ArrayObserver {
         }
         clear();
         draw();
-
+        updateLabels();
     }
 
     private void clear() {
@@ -105,25 +108,24 @@ public class VisualisationPresenter implements ArrayObserver {
         // the position of each bar
         // first pos. is zero
         // second is distance between + width
+
         double barWidth = (canvas.getWidth() - OFFSET * (list.size() + 1)) / (list.size());
-        double barHeight = canvas.getHeight() / (list.size());
+        double barHeight = canvas.getHeight() * 0.9 / (list.size());
 
         double[] pos = new double[list.size()];
         double[] heights = new double[list.size()];
         for (int i = 0; i < list.size(); i++) {
-            pos[i] = OFFSET * i + barWidth * i;
-            heights[i] = barHeight * (list.get(i));
+            pos[i] = OFFSET * (i + 1) + barWidth * i;
+            heights[i] = barHeight * (list.silentGet(i));
         }
-        //double maxHeight = canvas.getHeight() - OFFSET;
-        //double maxWidth = canvas.getWidth();
-        for (int i = 0; i < list.size(); i++) {
 
-            int height = list.get(i);
-//            gc.fillRect((i+1)*OFFSET+i*BAR_WIDTH,canvas.getHeight()-height*10-2*OFFSET,BAR_WIDTH,height*10);
+        for (int i = 0; i < list.size(); i++) {
             gc.fillRect(pos[i], canvas.getHeight() - heights[i] - 2 * OFFSET, barWidth, heights[i]);
 
         }
+    }
 
-        Platform.runLater(() -> swapCountLabel.setText("    Number of swaps: %d".formatted(list.getAccessCount())));
+    private void updateLabels(){
+        Platform.runLater(() -> accessCountLabel.setText("    Number of swaps: %d".formatted(list.getAccessCount())));
     }
 }
